@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TreeMap for Kotlin/JS and React</title>
+    <style>
+        html, body, #root {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+
+        .demo {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .demo header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        /* The treemap fills the element it is rendered into */
+        .demo .treemap {
+            flex: 1;
+            position: relative;
+            user-select: none;
+        }
+    </style>
+    <script defer src="treemap-kotlin-react.js"></script>
+</head>
+<body>
+<div id="root"></div>
+</body>
+</html>

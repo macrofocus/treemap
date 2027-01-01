@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.path }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - path: java/swing
+            tasks: "build"
+          - path: java/javafx
+            tasks: "build"
+          - path: kotlin/swing
+            tasks: "build"
+          - path: kotlin/compose
+            tasks: "build"
+          - path: kotlin/android
+            tasks: "assembleDebug"
+          - path: kotlin/wasm
+            tasks: "wasmJsBrowserDistribution"
+          - path: kotlin/multiplatform
+            tasks: ":composeApp:desktopJar :composeApp:wasmJsBrowserDistribution :androidApp:assembleDebug"
+          - path: kotlin/react
+            tasks: "jsBrowserDistribution"
+          - path: kotlin/mui
+            tasks: "jsBrowserDistribution"
+          - path: scala/swing
+            tasks: "build"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew ${{ matrix.tasks }}
+        working-directory: ${{ matrix.path }}
