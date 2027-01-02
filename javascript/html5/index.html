@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TreeMap for JavaScript</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        label {
+            font-size: 14px;
+        }
+
+        /* The treemap fills the element it is rendered into */
+        #treeMap {
+            flex: 1;
+            position: relative;
+            user-select: none;
+        }
+    </style>
+    <!-- Where the browser finds the library, and React, which it uses internally -->
+    <script type="importmap">
+        {
+          "imports": {
+            "@macrofocus/treemap": "https://cdn.jsdelivr.net/npm/@macrofocus/treemap@2027.1.0/macrofocus-treemap.mjs",
+            "react": "https://esm.sh/react@19.3.1",
+            "react/jsx-runtime": "https://esm.sh/react@19.3.1/jsx-runtime",
+            "react-dom/client": "https://esm.sh/react-dom@19.3.1/client"
+          }
+        }
+    </script>
+</head>
+<body>
+<header>
+    <label>Group by
+        <select id="groupBy">
+            <option value="Sector,Industry" selected>Sector / Industry</option>
+            <option value="Continent,Country">Continent / Country</option>
+            <option value="Sector">Sector</option>
+            <option value="Country">Country</option>
+        </select>
+    </label>
+    <label>Size
+        <select id="size">
+            <option selected>Market Value</option>
+            <option>Revenue</option>
+            <option>Profits</option>
+            <option>Assets</option>
+        </select>
+    </label>
+    <label>Color
+        <select id="color">
+            <option>Market Value</option>
+            <option>Revenue</option>
+            <option selected>Profits</option>
+            <option>Assets</option>
+            <option>Sector</option>
+            <option>Continent</option>
+        </select>
+    </label>
+    <label>Algorithm
+        <select id="algorithm">
+            <option value="SQUARIFIED" selected>Squarified</option>
+            <option value="STRIP">Strip</option>
+            <option value="SLICE">Slice and dice</option>
+            <option value="CIRCLEPACKING">Circle packing</option>
+            <option value="VORONOI">Voronoi</option>
+        </select>
+    </label>
+    <label>Rendering
+        <select id="rendering">
+            <option value="CushionRendering" selected>Cushion</option>
+            <option value="FlatRendering">Flat</option>
+            <option value="FlatNoBorderRendering">Flat (no border)</option>
+        </select>
+    </label>
+</header>
+<div id="treeMap"></div>
+
+<script type="module">
+    import * as treemap from '@macrofocus/treemap';
+
+    // The licence of the library (an app key from the App keys section of the account on treemap.com); without one, the views are marked
+    // treemap.setTreeMapLicense("MFL1.eyJ...")
+
+    // The data: one row per company of the Forbes Global 2000 (2021)
+    const json = await (await fetch('Forbes Global 2000 - 2021.json')).text();
+    const dataFrame = treemap.JsonDataFrame.fromString(json);
+
+    // The model of the treemap and its settings
+    const model = new treemap.DefaultTreeMapModel(dataFrame);
+    const settings = model.settings;
+    const algorithms = treemap.AlgorithmFactory;
+
+    // General: how the cells are drawn and laid out
+    settings.rendering = new treemap.CushionRendering();
+    settings.defaultColumnSettings.algorithm = algorithms.SQUARIFIED;
+
+    // Group by: the hierarchy of the treemap
+    settings.groupByColumns = treemap.KtList.fromJsArray(["Sector", "Industry"]);
+
+    // Size: the area of each cell
+    settings.sizeColumn = "Market Value";
+
+    // Color: a diverging palette from red (losses) to green (profits)
+    settings.colorColumn = "Profits";
+    const colorMap = model.getColorMap("Profits");
+    colorMap.palette = new treemap.PaletteFactory().getPalette("negpos");
+    colorMap.interval.setValue(-63.93, 127.86);
+
+    // Labels: the company names, shrunk to fit their cells
+    const companySettings = settings.getColumnSettings("Company");
+    companySettings.labelingMinimumCharactersToDisplay = 5;
+    companySettings.labelingResizeTextToFitShape = true;
+    companySettings.labelingVerticalAlignment = treemap.VerticalAlignment.Center;
+    companySettings.labelingHorizontalAlignment = treemap.HorizontalAlignment.Center;
+
+    // Renders the treemap into the element of id "treeMap"
+    new treemap.JsTreeMap("treeMap", model);
+
+    // The menus change the settings, which the treemap follows
+    const menu = (id, onChange) => document.getElementById(id).addEventListener("change", e => onChange(e.target.value));
+    menu("groupBy", value => settings.groupByColumns = treemap.KtList.fromJsArray(value.split(",")));
+    menu("size", value => settings.sizeColumn = value);
+    menu("color", value => settings.colorColumn = value);
+    menu("algorithm", value => settings.defaultColumnSettings.algorithm = algorithms[value]);
+    menu("rendering", value => settings.rendering = new treemap[value]());
+</script>
+</body>
+</html>

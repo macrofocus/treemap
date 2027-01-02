@@ -4,8 +4,8 @@ Examples of the [TreeMap](https://www.treemap.com) library of Macrofocus, for ea
 interactive treemaps in your own applications, on the desktop, on Android and in the browser.
 
 This repository holds the code of the examples, not that of the library, which is a commercial product. The library
-comes from the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, which the builds of the examples
-already name.
+comes from the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, and for JavaScript and TypeScript
+from npm, as [`@macrofocus/treemap`](https://www.npmjs.com/package/@macrofocus/treemap): the examples already name them.
 
 ## The examples
 
@@ -23,6 +23,12 @@ Each folder is a complete project of its own: copy it to start yours.
 | Kotlin | React (Kotlin/JS) | [kotlin/react](kotlin/react) | `com.treemap:treemap` | `./gradlew jsBrowserDevelopmentRun` |
 | Kotlin | React with Material UI (Kotlin/JS) | [kotlin/mui](kotlin/mui) | `com.treemap:treemap` | `./gradlew jsBrowserDevelopmentRun` |
 | Scala | Swing | [scala/swing](scala/swing) | `com.treemap:treemap-swing` | `./gradlew run` |
+| JavaScript | A plain HTML page | [javascript/html5](javascript/html5) | `@macrofocus/treemap` | `npx serve .` |
+| JavaScript | React | [javascript/react](javascript/react) | `@macrofocus/treemap` | `npm install && npm run dev` |
+| JavaScript | Vue | [javascript/vue](javascript/vue) | `@macrofocus/treemap` | `npm install && npm run dev` |
+| JavaScript | Svelte | [javascript/svelte](javascript/svelte) | `@macrofocus/treemap` | `npm install && npm run dev` |
+| TypeScript | React | [typescript/react](typescript/react) | `@macrofocus/treemap` | `npm install && npm run dev` |
+| TypeScript | Angular | [typescript/angular](typescript/angular) | `@macrofocus/treemap` | `npm install && npm start` |
 
 They all show the same treemap: the 2000 largest public companies, grouped by sector and industry, sized by market
 value and colored by profits, with a few controls that change its settings. `java/swing` also has `Hello.java`, the
@@ -36,7 +42,8 @@ cd treemap/java/swing
 ./gradlew run
 ```
 
-A JDK 25 runs them all. The README of each example says what it needs.
+A JDK 25 runs all those of Gradle (`./gradlew`), and Node.js 24 those of npm. The README of each example says
+what it needs.
 
 ## Versions
 
@@ -50,10 +57,10 @@ examples of an earlier release.
 
 ## The licence of the library
 
-Without a licence, the library works for evaluation: its views show the mark _Unlicensed — evaluation_. To develop with
-it, you need TreeMap Pro. The *App keys* section of [your account](https://www.treemap.com/account/#app-keys) gives the
-key to register in your application, on the line that each example has commented out. For public websites and for
-software that you sell, ask sales@macrofocus.com.
+Without a licence, the library works for evaluation, that is development and internal testing: its views show the mark
+_Unlicensed — evaluation_. To develop an application with it, you need TreeMap Pro. The *App keys* section of
+[your account](https://www.treemap.com/account/#app-keys) gives the key to register in your application, on the line that
+each example has commented out. For public websites and for software that you sell, ask sales@macrofocus.com.
 
 ## The licence of the examples
 
