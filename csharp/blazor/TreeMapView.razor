@@ -1,0 +1,21 @@
+@* A Razor component around <macrofocus-treemap>: its parameters set the attributes of the element, its events come back
+   as Blazor events. The licence: an app key from the App keys section of the account on treemap.com, as License *@
+<macrofocus-treemap src="@Src" group-by="@string.Join(",", GroupBy)" size="@Size" color="@Color" palette="@Palette"
+                    color-range="@ColorRange" labels="@Labels" algorithm="@Algorithm" license="@License"
+                    @ontreemapselectionchange="e => SelectionChanged.InvokeAsync(e)"
+                    @ontreemapprobe="e => Probed.InvokeAsync(e)">
+</macrofocus-treemap>
+
+@code {
+    [Parameter] public string? Src { get; set; }
+    [Parameter] public string[] GroupBy { get; set; } = [];
+    [Parameter] public string? Size { get; set; }
+    [Parameter] public string? Color { get; set; }
+    [Parameter] public string? Palette { get; set; }
+    [Parameter] public string? ColorRange { get; set; }
+    [Parameter] public string? Labels { get; set; }
+    [Parameter] public string Algorithm { get; set; } = "squarified";
+    [Parameter] public string? License { get; set; }
+    [Parameter] public EventCallback<TreeMapSelectionEventArgs> SelectionChanged { get; set; }
+    [Parameter] public EventCallback<TreeMapProbeEventArgs> Probed { get; set; }
+}

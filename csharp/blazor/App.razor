@@ -1,0 +1,27 @@
+<header>
+    <label>Algorithm
+        <select @bind="algorithm">
+            <option value="squarified">Squarified</option>
+            <option value="voronoi">Voronoi</option>
+            <option value="circle-packing">Circle packing</option>
+        </select>
+    </label>
+</header>
+
+<TreeMapView Src="Forbes Global 2000 - 2021.json" GroupBy="@(["Sector", "Industry"])" Size="Market Value" Color="Profits"
+             Palette="negpos" ColorRange="-63.93,63.93" Labels="Company" Algorithm="@algorithm"
+             SelectionChanged="e => selected = e.Names" Probed="e => probed = e.Name" />
+
+<footer>
+    @(selected.Length == 0 ? "Click a company to select it" : $"Selected: {string.Join(", ", selected)}")
+    @if (probed != null)
+    {
+        <span> · under the pointer: @probed</span>
+    }
+</footer>
+
+@code {
+    private string algorithm = "squarified";
+    private string[] selected = [];
+    private string? probed;
+}

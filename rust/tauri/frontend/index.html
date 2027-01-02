@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TreeMap in Tauri</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header, footer {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        macrofocus-treemap {
+            flex: 1;
+            height: auto;
+        }
+    </style>
+    <!-- The element, with the library and React bundled in, from npm through jsDelivr -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@macrofocus/treemap@2027.1.0/element/macrofocus-treemap-element.mjs"></script>
+</head>
+<body>
+<header>
+    <label>Algorithm
+        <select id="algorithm">
+            <option value="squarified">Squarified</option>
+            <option value="voronoi">Voronoi</option>
+            <option value="circle-packing">Circle packing</option>
+        </select>
+    </label>
+</header>
+<!-- The licence: an app key from the App keys section of the account on treemap.com, in license="MFL1.eyJ..." -->
+<macrofocus-treemap id="treeMap" group-by="Sector,Industry" size="Market Value" color="Profits" palette="negpos"
+                    color-range="-63.93,63.93" labels="Company"></macrofocus-treemap>
+<footer id="status"></footer>
+
+<script type="module">
+    // The commands of the Rust side (src-tauri/src/main.rs), through the global API of Tauri (withGlobalTauri)
+    const {invoke} = window.__TAURI__.core;
+    const treeMap = document.getElementById("treeMap");
+    const status = document.getElementById("status");
+
+    // The rows, from Rust
+    treeMap.data = await invoke("companies");
+
+    // The selection, described by Rust
+    const describe = async rows => status.textContent = await invoke("describe", {rows});
+    treeMap.addEventListener("treemap-selection-change", event => describe(event.detail.rows));
+    describe([]);
+
+    document.getElementById("algorithm").addEventListener("change", event => treeMap.algorithm = event.target.value);
+</script>
+</body>
+</html>

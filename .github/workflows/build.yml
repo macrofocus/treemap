@@ -37,6 +37,8 @@ jobs:
             tasks: "jsBrowserDistribution"
           - path: scala/swing
             tasks: "build"
+          - path: java/vaadin
+            tasks: "-Pvaadin.productionMode=true bootJar"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -64,6 +66,8 @@ jobs:
             script: "build"
           - path: typescript/angular
             script: "build"
+          - path: typescript/reactnative
+            script: "build"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -73,3 +77,73 @@ jobs:
         working-directory: ${{ matrix.path }}
       - run: npm run ${{ matrix.script }}
         working-directory: ${{ matrix.path }}
+
+  tauri:
+    name: rust/tauri
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust/tauri
+    steps:
+      - uses: actions/checkout@v7
+      # The web view of Tauri on Linux
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev
+      - run: cd src-tauri && cargo build
+
+  leptos:
+    name: rust/leptos
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust/leptos
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add wasm32-unknown-unknown
+      - name: Trunk
+        run: |
+          curl -fsSL -o trunk.tar.gz https://github.com/trunk-rs/trunk/releases/download/v0.22.3/trunk-x86_64-unknown-linux-gnu.tar.gz
+          echo "755255661b7742c87dcf7f966d71c5b0b36cc45ab937305f3a5d297c46f5e797  trunk.tar.gz" | sha256sum -c -
+          sudo tar xzf trunk.tar.gz -C /usr/local/bin trunk
+      - run: trunk build --release
+
+  blazor:
+    name: csharp/blazor
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: csharp/blazor
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet publish -c Release
+
+  phoenix:
+    name: elixir/phoenix
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: elixir/phoenix
+    steps:
+      - uses: actions/checkout@v7
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: 29
+          elixir-version: "1.20"
+      - run: |
+          export PORT=4017; elixir treemap.exs & trap "kill $!" EXIT; curl -fsS --retry 60 --retry-delay 2 --retry-connrefused http://localhost:4017 | grep '<macrofocus-treemap'
+
+  flutter:
+    name: dart/flutterweb
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dart/flutterweb
+    steps:
+      - uses: actions/checkout@v7
+      - name: Flutter
+        run: |
+          git clone --quiet --depth 1 --branch stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter build web

@@ -4,8 +4,10 @@ Examples of the [TreeMap](https://www.treemap.com) library of Macrofocus, for ea
 interactive treemaps in your own applications, on the desktop, on Android and in the browser.
 
 This repository holds the code of the examples, not that of the library, which is a commercial product. The library
-comes from the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, and for JavaScript and TypeScript
-from npm, as [`@macrofocus/treemap`](https://www.npmjs.com/package/@macrofocus/treemap): the examples already name them.
+comes from the Maven repository of Macrofocus, `https://maven.macrofocus.com/releases`, and for the web from
+npm, as [`@macrofocus/treemap`](https://www.npmjs.com/package/@macrofocus/treemap): the examples already name them. That
+package also has the Web Component `<macrofocus-treemap>`, which the examples in Rust, C#, Elixir, Dart and React Native
+and the one of Vaadin show.
 
 ## The examples
 
@@ -15,6 +17,7 @@ Each folder is a complete project of its own: copy it to start yours.
 |---|---|---|---|---|
 | Java | Swing | [java/swing](java/swing) | `com.treemap:treemap-swing` | `./gradlew run` |
 | Java | JavaFX | [java/javafx](java/javafx) | `com.treemap:treemap-javafx` | `./gradlew run` |
+| Java | Vaadin | [java/vaadin](java/vaadin) | `@macrofocus/treemap` | `./gradlew bootRun` |
 | Kotlin | Swing | [kotlin/swing](kotlin/swing) | `com.treemap:treemap-swing` | `./gradlew run` |
 | Kotlin | Compose for Desktop | [kotlin/compose](kotlin/compose) | `com.treemap:treemap` | `./gradlew run` |
 | Kotlin | Android (Jetpack Compose) | [kotlin/android](kotlin/android) | `com.treemap:treemap` | `./gradlew installDebug` |
@@ -29,6 +32,12 @@ Each folder is a complete project of its own: copy it to start yours.
 | JavaScript | Svelte | [javascript/svelte](javascript/svelte) | `@macrofocus/treemap` | `npm install && npm run dev` |
 | TypeScript | React | [typescript/react](typescript/react) | `@macrofocus/treemap` | `npm install && npm run dev` |
 | TypeScript | Angular | [typescript/angular](typescript/angular) | `@macrofocus/treemap` | `npm install && npm start` |
+| TypeScript | React Native (Expo) | [typescript/reactnative](typescript/reactnative) | `@macrofocus/treemap` | `npm install && npm start` |
+| Rust | Tauri | [rust/tauri](rust/tauri) | `@macrofocus/treemap` | `cd src-tauri && cargo run` |
+| Rust | Leptos | [rust/leptos](rust/leptos) | `@macrofocus/treemap` | `trunk serve --open` |
+| C# | Blazor | [csharp/blazor](csharp/blazor) | `@macrofocus/treemap` | `dotnet run` |
+| Elixir | Phoenix LiveView | [elixir/phoenix](elixir/phoenix) | `@macrofocus/treemap` | `elixir treemap.exs` |
+| Dart | Flutter web | [dart/flutterweb](dart/flutterweb) | `@macrofocus/treemap` | `flutter run -d chrome` |
 
 They all show the same treemap: the 2000 largest public companies, grouped by sector and industry, sized by market
 value and colored by profits, with a few controls that change its settings. `java/swing` also has `Hello.java`, the
@@ -42,8 +51,8 @@ cd treemap/java/swing
 ./gradlew run
 ```
 
-A JDK 25 runs all those of Gradle (`./gradlew`), and Node.js 24 those of npm. The README of each example says
-what it needs.
+A JDK 25 runs all those of Gradle (`./gradlew`), and Node.js 24 those of npm; the others take the tools of their
+language. The README of each example says what it needs.
 
 ## Versions
 

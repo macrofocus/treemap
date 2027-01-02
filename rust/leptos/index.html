@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TreeMap in Leptos</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header, footer {
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+
+        macrofocus-treemap {
+            flex: 1;
+            height: auto;
+        }
+    </style>
+    <!-- The element, with the library and React bundled in, from npm through jsDelivr -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@macrofocus/treemap@2027.1.0/element/macrofocus-treemap-element.mjs"></script>
+    <!-- The data, copied by Trunk into dist/public -->
+    <link data-trunk rel="copy-dir" href="public"/>
+    <link data-trunk rel="rust"/>
+</head>
+<body>
+</body>
+</html>

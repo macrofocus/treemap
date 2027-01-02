@@ -1,0 +1,21 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+header, footer {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+macrofocus-treemap {
+    flex: 1;
+    height: auto;
+}

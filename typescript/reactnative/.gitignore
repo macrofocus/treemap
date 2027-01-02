@@ -1,0 +1,11 @@
+# Copied from the npm package by copy-element.js, which npm install runs
+/public/macrofocus-treemap-element.mjs
+/assets/macrofocus-treemap-element.txt
+node_modules/
+.expo/
+dist/
+web-build/
+ios/
+android/
+package-lock.json
+*.tsbuildinfo
